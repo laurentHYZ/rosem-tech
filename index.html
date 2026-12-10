@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="abyss">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROSEM TECH — Transition numérique et IA pour les PME</title>
+<meta name="description" content="ROSEM TECH accompagne les PME et ETI dans leur transition numérique : diagnostic, automatisation, intelligence artificielle, formation et conduite du changement.">
+<meta property="og:title" content="ROSEM TECH — Transition numérique et IA pour les PME">
+<meta property="og:description" content="Diagnostic, automatisation, IA et formation. Des outils adoptés par vos équipes, des résultats visibles sur vos indicateurs.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04090f; --bg2:#0b1a2a; --ink:#e9f5ff; --muted:#8fabc4;
+    --accent:#5fd0ff; --warm:#ffd08a;
+    --line:rgba(120,196,255,.14); --line-strong:rgba(120,196,255,.28);
+    --glow:rgba(95,208,255,.16);
+  }
+  html[data-theme="lagoon"]{
+    --bg:#04161a; --bg2:#062a2f; --ink:#eafaf4; --muted:#8fb8ad;
+    --accent:#63e6b8; --warm:#ffca7a;
+    --line:rgba(99,230,184,.16); --line-strong:rgba(99,230,184,.32);
+    --glow:rgba(99,230,184,.16);
+  }
+  html[data-theme="drift"]{
+    --bg:#060a1c; --bg2:#0c1430; --ink:#eaf0ff; --muted:#97a6c8;
+    --accent:#8fb0ff; --warm:#ff9d7a;
+    --line:rgba(143,176,255,.16); --line-strong:rgba(143,176,255,.3);
+    --glow:rgba(143,176,255,.16);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    transition:background .4s ease,color .4s ease}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.015em;margin:0;line-height:1.14}
+  a{color:inherit}
+  .wrap{width:min(1120px,90vw);margin-inline:auto}
+
+  header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:72px}
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;letter-spacing:.16em;
+    font-size:.86rem;font-weight:600;text-transform:uppercase;white-space:nowrap}
+  .mark{width:24px;height:24px;border-radius:6px;flex:none;
+    background:linear-gradient(150deg,var(--accent),var(--bg2));
+    box-shadow:0 0 18px -4px var(--glow),inset 0 0 0 1px rgba(255,255,255,.18)}
+  .nav-links{display:flex;gap:1.7rem;list-style:none;margin:0;padding:0;font-size:.88rem}
+  .nav-links a{text-decoration:none;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:.5rem}
+
+  .themes{display:flex;align-items:center;gap:.3rem;padding:.24rem;border-radius:999px;
+    border:1px solid var(--line-strong);background:rgba(255,255,255,.05)}
+  .themes button{appearance:none;border:1px solid transparent;cursor:pointer;font:inherit;font-size:.74rem;
+    padding:.36rem .55rem;border-radius:999px;background:transparent;color:var(--muted);
+    display:flex;align-items:center;gap:.35rem;transition:background .2s,color .2s,border-color .2s}
+  .themes button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 22%,transparent);
+    border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink)}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 9px currentColor}
+
+  select.lang{appearance:none;font:inherit;font-size:.78rem;padding:.44rem 1.7rem .44rem .7rem;
+    border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);
+    color:var(--ink);cursor:pointer;outline:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  select.lang option{background:var(--bg2);color:var(--ink)}
+
+  .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.75rem 1.25rem;border-radius:8px;
+    text-decoration:none;font-size:.9rem;font-weight:500;border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;font-family:inherit;
+    transition:transform .18s,background .18s,border-color .18s}
+  .btn:hover{transform:translateY(-1px);border-color:var(--accent);background:rgba(255,255,255,.08)}
+  .btn.solid{background:var(--accent);color:#031c28;border-color:var(--accent);font-weight:600}
+  .btn.solid:hover{filter:brightness(1.07);background:var(--accent)}
+
+  .hero{position:relative;padding:6.5rem 0 5.5rem;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-30% -20% auto auto;width:760px;height:760px;
+    background:radial-gradient(circle,var(--glow),transparent 64%);pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:auto auto -40% -20%;width:600px;height:600px;
+    background:radial-gradient(circle,color-mix(in srgb,var(--warm) 8%,transparent),transparent 66%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;position:relative;z-index:1}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.7rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 1.2rem}
+  .eyebrow::before{content:"";width:24px;height:1px;background:currentColor;opacity:.65}
+  .hero h1{font-size:clamp(2.2rem,4.6vw,3.6rem);max-width:17ch}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .lede{max-width:48ch;color:var(--muted);font-size:1.05rem;margin:1.4rem 0 2rem}
+  .actions{display:flex;gap:.7rem;flex-wrap:wrap}
+  .hero-facts{display:flex;gap:2.2rem;margin-top:2.8rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+  .hero-facts b{display:block;font-size:.95rem;color:var(--ink);font-weight:600;margin-bottom:.1rem}
+  .hero-card{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 92%,transparent),color-mix(in srgb,var(--bg) 88%,transparent));
+    box-shadow:0 40px 80px -60px #000}
+  .hero-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 42%;filter:saturate(.95)}
+  .hero-card figcaption{font-size:.72rem;color:var(--muted);padding:.7rem 1rem;border-top:1px solid var(--line)}
+
+  section{padding:5rem 0}
+  .sec-head{max-width:62ch;margin-bottom:2.6rem}
+  .sec-head h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+  .sec-head p{color:var(--muted);margin:.9rem 0 0}
+
+  .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+  .card{padding:1.7rem;border:1px solid var(--line);border-radius:12px;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 72%,transparent),color-mix(in srgb,var(--bg) 84%,transparent));
+    transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .card .n{font-family:Fraunces,serif;font-size:.8rem;letter-spacing:.14em;color:var(--warm)}
+  .card h3{font-size:1.18rem;margin:.55rem 0 .55rem}
+  .card p{margin:0;color:var(--muted);font-size:.92rem}
+
+  .steps{counter-reset:s;display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .step{position:relative;padding-top:1.4rem;border-top:1px solid var(--line)}
+  .step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:.9rem;left:0;
+    font-family:Fraunces,serif;font-size:.8rem;color:var(--accent);letter-spacing:.12em}
+  .step h3{font-size:1.02rem;margin:1.4rem 0 .4rem}
+  .step p{margin:0;color:var(--muted);font-size:.9rem}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:3.2rem;align-items:center}
+  .figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative}
+  .figure img{display:block;width:100%;height:auto}
+  .figure.portrait img{aspect-ratio:4/5;object-fit:cover}
+  blockquote{margin:1.6rem 0 0;padding-left:1.1rem;border-left:2px solid var(--accent);
+    font-family:Fraunces,serif;font-size:1.18rem;font-style:italic;color:var(--ink)}
+  .attrib{margin-top:.9rem;font-size:.8rem;color:var(--muted)}
+
+  .band{border-block:1px solid var(--line);
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 80%,transparent),color-mix(in srgb,var(--bg) 92%,transparent))}
+  .band .split{gap:2.6rem}
+
+  .contact-box{border:1px solid var(--line-strong);border-radius:16px;padding:2.6rem;
+    background:radial-gradient(120% 140% at 80% 0%,var(--glow),transparent 60%),
+      linear-gradient(180deg,color-mix(in srgb,var(--bg2) 88%,transparent),color-mix(in srgb,var(--bg) 92%,transparent));
+    display:flex;justify-content:space-between;gap:2rem;align-items:center;flex-wrap:wrap}
+  .contact-box h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+  .contact-box p{color:var(--muted);margin:.6rem 0 0;max-width:46ch}
+
+  footer{border-top:1px solid var(--line);padding:2rem 0;font-size:.78rem;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  @media (max-width:1000px){ .nav-links{display:none} }
+  @media (max-width:880px){
+    .hero{padding:4rem 0 3.5rem}
+    .hero-grid{grid-template-columns:1fr;gap:2.4rem}
+    .split{grid-template-columns:1fr;gap:2rem}
+    .split.rev .figure{order:-1}
+    section{padding:3.6rem 0}
+  }
+  @media (max-width:620px){
+    .themes button span.label{display:none}
+    .themes{padding:.2rem}
+    .contact-box{padding:1.6rem}
+  }
+  @media (max-width:460px){
+    .nav{height:auto;padding:.55rem 0;flex-wrap:wrap;gap:.5rem}
+    .brand{font-size:.74rem;letter-spacing:.1em}
+    .nav-right{gap:.35rem;margin-left:auto}
+    .themes button{padding:.3rem .35rem}
+    select.lang{font-size:.72rem;padding:.38rem 1.35rem .38rem .55rem;
+      background-position:calc(100% - 12px) 52%,calc(100% - 7px) 52%}
+    .hero-facts{gap:1.4rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span> ROSEM TECH</a>
+    <nav aria-label="Navigation">
+      <ul class="nav-links" id="nav-links"></ul>
+    </nav>
+    <div class="nav-right">
+      <div class="themes" id="theme-bar" role="group" aria-label="Thème"></div>
+      <select class="lang" id="lang-select" aria-label="Langue"></select>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">Conseil en transition numérique · PME & ETI</p>
+        <h1 data-i18n-html="h1">Faites entrer l'IA dans vos process, <em>sans déstabiliser</em> votre entreprise.</h1>
+        <p class="lede" data-i18n="lede">ROSEM TECH accompagne les PME et ETI dans leur transition numérique : diagnostic, automatisation, intelligence artificielle et formation. Des outils simples, réellement adoptés par vos équipes.</p>
+        <div class="actions">
+          <a class="btn solid" href="#contact" data-i18n="cta_primary">Demander un diagnostic</a>
+          <a class="btn" href="#services" data-i18n="cta_secondary">Découvrir nos services</a>
+        </div>
+        <div class="hero-facts">
+          <div><b data-i18n="fact1_t">PME & ETI</b><span data-i18n="fact1_s">Notre terrain de jeu</span></div>
+          <div><b data-i18n="fact2_t">Sur site</b><span data-i18n="fact2_s">ou à distance</span></div>
+          <div><b data-i18n="fact3_t">France</b><span data-i18n="fact3_s">et francophonie</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="img/meeting.jpg" alt="Consultant ROSEM TECH en rendez-vous avec un dirigeant de PME" loading="eager">
+        <figcaption data-i18n="hero_caption">Diagnostic sur site, avec la direction et les équipes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="services_t">Nos services</h2>
+        <p data-i18n="services_s">Quatre interventions, mobilisables ensemble ou séparément, selon l'endroit où votre entreprise en est.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <p class="n">01</p>
+          <h3 data-i18n="s1_t">Diagnostic numérique</h3>
+          <p data-i18n="s1_d">Cartographie de vos process, identification des frictions et feuille de route priorisée par le retour sur investissement — pas par la mode.</p>
+        </article>
+        <article class="card">
+          <p class="n">02</p>
+          <h3 data-i18n="s2_t">Automatisation & IA</h3>
+          <p data-i18n="s2_d">Devis, relances, saisie, reporting : nous automatisons les tâches répétitives et intégrons des assistants IA dans vos outils existants.</p>
+        </article>
+        <article class="card">
+          <p class="n">03</p>
+          <h3 data-i18n="s3_t">Données & pilotage</h3>
+          <p data-i18n="s3_d">Un tableau de bord utile plutôt que dix inutiles. Nous fiabilisons vos données et définissons les indicateurs qui comptent vraiment.</p>
+        </article>
+        <article class="card">
+          <p class="n">04</p>
+          <h3 data-i18n="s4_t">Formation & adoption</h3>
+          <p data-i18n="s4_d">Une technologie n'a de valeur que si elle est utilisée. Nous formons vos équipes et accompagnons le changement jusqu'à l'usage quotidien.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="methode">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="method_t">Notre méthode</h2>
+        <p data-i18n="method_s">Quatre étapes, un principe : rien n'est déployé sans avoir été compris, testé et accepté par ceux qui s'en serviront.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3 data-i18n="m1_t">Écouter</h3>
+          <p data-i18n="m1_d">Un premier échange pour comprendre votre activité, vos contraintes et ce qui vous coûte le plus de temps aujourd'hui.</p>
+        </div>
+        <div class="step">
+          <h3 data-i18n="m2_t">Prioriser</h3>
+          <p data-i18n="m2_d">Nous choisissons ensemble deux ou trois chantiers à fort impact, et nous écartons le reste sans état d'âme.</p>
+        </div>
+        <div class="step">
+          <h3 data-i18n="m3_t">Construire</h3>
+          <p data-i18n="m3_d">Un pilote en conditions réelles, sur vos données, avec vos utilisateurs — avant tout engagement plus large.</p>
+        </div>
+        <div class="step">
+          <h3 data-i18n="m4_t">Transmettre</h3>
+          <p data-i18n="m4_d">Documentation, formation et autonomie totale : vous n'avez pas besoin de nous à plein temps pour continuer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="wrap split">
+      <figure class="figure portrait">
+        <img src="img/founder.jpg" alt="Portrait du fondateur de ROSEM TECH" loading="lazy">
+      </figure>
+      <div>
+        <p class="eyebrow" data-i18n="about_eyebrow">Le fondateur</p>
+        <h2 data-i18n="about_t">Du terrain, pas des slides.</h2>
+        <p class="lede" style="margin-bottom:0" data-i18n="about_p">ROSEM TECH est un cabinet indépendant. Nous travaillons en direct avec les dirigeants, dans leurs locaux, avec leurs contraintes réelles : la comptabilité qui ne change pas, l'ERP qu'on ne veut pas remplacer, l'équipe qui a déjà beaucoup donné.</p>
+        <blockquote data-i18n="about_q">Mon métier n'est pas d'installer des outils. C'est de faire en sorte que dans six mois, votre équipe ne puisse plus s'en passer.</blockquote>
+        <p class="attrib" data-i18n="about_a">Fondateur & consultant — ROSEM TECH</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split rev">
+      <div>
+        <p class="eyebrow" data-i18n="field_eyebrow">Sur le terrain</p>
+        <h2 data-i18n="field_t">Nous travaillons chez vous, pas en visio.</h2>
+        <p class="lede" style="margin-bottom:0" data-i18n="field_p">Chaque mission commence par une visite. Voir un poste de travail, un atelier, un service après-vente : c'est là que se trouvent les gains les plus rapides, et les résistances les plus légitimes.</p>
+        <p class="lede" style="margin-top:1rem;margin-bottom:0" data-i18n="field_p2">Nous restons jusqu'à ce que l'outil soit entré dans les habitudes — pas jusqu'à la facture.</p>
+      </div>
+      <figure class="figure">
+        <img src="img/meeting-detail.jpg" alt="Points de discussion annotés lors d'un atelier client" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2 data-i18n="contact_t">Parlons de votre entreprise.</h2>
+          <p data-i18n="contact_p">Un premier échange de trente minutes, sans engagement, pour voir si nous pouvons vous être utiles — et vous dire franchement si ce n'est pas le cas.</p>
+        </div>
+        <div class="actions">
+          <a class="btn solid" href="mailto:contact@rosem-tech.fr?subject=Demande%20de%20diagnostic" data-i18n="contact_btn">Écrire à ROSEM TECH</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> ROSEM TECH — <span data-i18n="footer_role">Conseil en transition numérique et IA</span></span>
+    <span data-i18n="footer_legal">Essentiel · Confidentialité · Mentions légales</span>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  fr:{
+    nav:["Services","Méthode","À propos","Contact"],
+    eyebrow:"Conseil en transition numérique · PME & ETI",
+    h1:"Faites entrer l'IA dans vos process, <em>sans déstabiliser</em> votre entreprise.",
+    lede:"ROSEM TECH accompagne les PME et ETI dans leur transition numérique : diagnostic, automatisation, intelligence artificielle et formation. Des outils simples, réellement adoptés par vos équipes.",
+    cta_primary:"Demander un diagnostic", cta_secondary:"Découvrir nos services",
+    fact1_t:"PME & ETI", fact1_s:"Notre terrain de jeu",
+    fact2_t:"Sur site", fact2_s:"ou à distance",
+    fact3_t:"France", fact3_s:"et francophonie",
+    hero_caption:"Diagnostic sur site, avec la direction et les équipes.",
+    services_t:"Nos services",
+    services_s:"Quatre interventions, mobilisables ensemble ou séparément, selon l'endroit où votre entreprise en est.",
+    s1_t:"Diagnostic numérique", s1_d:"Cartographie de vos process, identification des frictions et feuille de route priorisée par le retour sur investissement — pas par la mode.",
+    s2_t:"Automatisation & IA", s2_d:"Devis, relances, saisie, reporting : nous automatisons les tâches répétitives et intégrons des assistants IA dans vos outils existants.",
+    s3_t:"Données & pilotage", s3_d:"Un tableau de bord utile plutôt que dix inutiles. Nous fiabilisons vos données et définissons les indicateurs qui comptent vraiment.",
+    s4_t:"Formation & adoption", s4_d:"Une technologie n'a de valeur que si elle est utilisée. Nous formons vos équipes et accompagnons le changement jusqu'à l'usage quotidien.",
+    method_t:"Notre méthode",
+    method_s:"Quatre étapes, un principe : rien n'est déployé sans avoir été compris, testé et accepté par ceux qui s'en serviront.",
+    m1_t:"Écouter", m1_d:"Un premier échange pour comprendre votre activité, vos contraintes et ce qui vous coûte le plus de temps aujourd'hui.",
+    m2_t:"Prioriser", m2_d:"Nous choisissons ensemble deux ou trois chantiers à fort impact, et nous écartons le reste sans état d'âme.",
+    m3_t:"Construire", m3_d:"Un pilote en conditions réelles, sur vos données, avec vos utilisateurs — avant tout engagement plus large.",
+    m4_t:"Transmettre", m4_d:"Documentation, formation et autonomie totale : vous n'avez pas besoin de nous à plein temps pour continuer.",
+    about_eyebrow:"Le fondateur", about_t:"Du terrain, pas des slides.",
+    about_p:"ROSEM TECH est un cabinet indépendant. Nous travaillons en direct avec les dirigeants, dans leurs locaux, avec leurs contraintes réelles : la comptabilité qui ne change pas, l'ERP qu'on ne veut pas remplacer, l'équipe qui a déjà beaucoup donné.",
+    about_q:"Mon métier n'est pas d'installer des outils. C'est de faire en sorte que dans six mois, votre équipe ne puisse plus s'en passer.",
+    about_a:"Fondateur & consultant — ROSEM TECH",
+    field_eyebrow:"Sur le terrain", field_t:"Nous travaillons chez vous, pas en visio.",
+    field_p:"Chaque mission commence par une visite. Voir un poste de travail, un atelier, un service après-vente : c'est là que se trouvent les gains les plus rapides, et les résistances les plus légitimes.",
+    field_p2:"Nous restons jusqu'à ce que l'outil soit entré dans les habitudes — pas jusqu'à la facture.",
+    contact_t:"Parlons de votre entreprise.",
+    contact_p:"Un premier échange de trente minutes, sans engagement, pour voir si nous pouvons vous être utiles — et vous dire franchement si ce n'est pas le cas.",
+    contact_btn:"Écrire à ROSEM TECH",
+    footer_role:"Conseil en transition numérique et IA",
+    footer_legal:"Essentiel · Confidentialité · Mentions légales",
+    theme_label:"Thème", lang_label:"Langue"
+  },
+  en:{
+    nav:["Services","Method","About","Contact"],
+    eyebrow:"Digital transition consulting · SMEs & mid-caps",
+    h1:"Bring AI into your processes — <em>without destabilising</em> your business.",
+    lede:"ROSEM TECH helps small and mid-sized companies through digital transition: assessment, automation, artificial intelligence and training. Simple tools, genuinely adopted by your teams.",
+    cta_primary:"Request an assessment", cta_secondary:"See our services",
+    fact1_t:"SMEs", fact1_s:"Our natural ground",
+    fact2_t:"On site", fact2_s:"or remote",
+    fact3_t:"France", fact3_s:"and French-speaking markets",
+    hero_caption:"On-site assessment, with management and teams.",
+    services_t:"What we do",
+    services_s:"Four engagements, together or separately, depending on where your company stands today.",
+    s1_t:"Digital assessment", s1_d:"A map of your processes, the friction points, and a roadmap prioritised by return on investment — not by fashion.",
+    s2_t:"Automation & AI", s2_d:"Quotes, follow-ups, data entry, reporting: we automate repetitive work and embed AI assistants into the tools you already use.",
+    s3_t:"Data & reporting", s3_d:"One useful dashboard rather than ten useless ones. We clean up your data and define the indicators that actually matter.",
+    s4_t:"Training & adoption", s4_d:"Technology is only worth anything if it is used. We train your teams and support the change through to daily practice.",
+    method_t:"How we work",
+    method_s:"Four steps, one rule: nothing ships before it has been understood, tested and accepted by the people who will use it.",
+    m1_t:"Listen", m1_d:"A first conversation to understand your business, your constraints and what costs you the most time today.",
+    m2_t:"Prioritise", m2_d:"Together we pick two or three high-impact workstreams — and drop the rest without sentiment.",
+    m3_t:"Build", m3_d:"A pilot in real conditions, on your data, with your users — before any wider commitment.",
+    m4_t:"Hand over", m4_d:"Documentation, training and full autonomy: you do not need us full-time to keep going.",
+    about_eyebrow:"The founder", about_t:"From the floor, not from slides.",
+    about_p:"ROSEM TECH is an independent practice. We work directly with owners, in their premises, with their real constraints: the accounting software that will not change, the ERP nobody wants to replace, the team that has already given a lot.",
+    about_q:"My job is not to install tools. It is to make sure that in six months, your team could not work without them.",
+    about_a:"Founder & consultant — ROSEM TECH",
+    field_eyebrow:"On the ground", field_t:"We work at your place, not over video.",
+    field_p:"Every engagement starts with a visit. Seeing a workstation, a workshop, an after-sales desk: that is where the fastest gains sit — and the most legitimate resistance.",
+    field_p2:"We stay until the tool has become a habit — not until the invoice is paid.",
+    contact_t:"Let's talk about your business.",
+    contact_p:"A thirty-minute first conversation, no commitment, to see whether we can help — and to tell you plainly if we cannot.",
+    contact_btn:"Email ROSEM TECH",
+    footer_role:"Digital transition and AI consulting",
+    footer_legal:"Overview · Privacy · Legal notice",
+    theme_label:"Theme", lang_label:"Language"
+  },
+  ru:{
+    nav:["Услуги","Метод","О нас","Контакты"],
+    eyebrow:"Консалтинг по цифровой трансформации · МСП",
+    h1:"Внедрите ИИ в свои процессы — <em>не разрушая</em> компанию.",
+    lede:"ROSEM TECH помогает малым и средним предприятиям в цифровой трансформации: аудит, автоматизация, искусственный интеллект и обучение. Простые инструменты, которыми команда действительно пользуется.",
+    cta_primary:"Запросить аудит", cta_secondary:"Наши услуги",
+    fact1_t:"МСП", fact1_s:"наша среда",
+    fact2_t:"На месте", fact2_s:"или удалённо",
+    fact3_t:"Франция", fact3_s:"и франкоязычные рынки",
+    hero_caption:"Аудит на месте, вместе с руководством и командами.",
+    services_t:"Наши услуги",
+    services_s:"Четыре направления — вместе или по отдельности, в зависимости от того, где сейчас находится ваша компания.",
+    s1_t:"Цифровой аудит", s1_d:"Карта процессов, узкие места и дорожная карта, приоритизированная по возврату инвестиций, а не по моде.",
+    s2_t:"Автоматизация и ИИ", s2_d:"Коммерческие предложения, напоминания, ввод данных, отчётность: автоматизируем рутину и встраиваем ИИ-ассистентов в ваши существующие инструменты.",
+    s3_t:"Данные и управление", s3_d:"Один полезный дашборд вместо десяти бесполезных. Приводим данные в порядок и определяем показатели, которые действительно важны.",
+    s4_t:"Обучение и внедрение", s4_d:"Технология имеет ценность, только если ею пользуются. Обучаем команды и сопровождаем изменения до повседневной практики.",
+    method_t:"Наш метод",
+    method_s:"Четыре шага и один принцип: ничего не внедряется, пока это не понято, не протестировано и не принято теми, кто будет этим пользоваться.",
+    m1_t:"Слушать", m1_d:"Первая встреча, чтобы понять ваш бизнес, ограничения и то, что отнимает больше всего времени.",
+    m2_t:"Приоритизировать", m2_d:"Вместе выбираем два-три направления с высоким эффектом, остальное отбрасываем без сожалений.",
+    m3_t:"Создавать", m3_d:"Пилот в реальных условиях, на ваших данных и с вашими сотрудниками — до любых широких обязательств.",
+    m4_t:"Передавать", m4_d:"Документация, обучение и полная автономия: мы не нужны вам на постоянной основе.",
+    about_eyebrow:"Основатель", about_t:"С производства, а не со слайдов.",
+    about_p:"ROSEM TECH — независимая практика. Мы работаем напрямую с руководителями, на их территории, с их реальными ограничениями: бухгалтерия, которую не поменять, ERP, который не хочется заменять, команда, которая уже многое выдержала.",
+    about_q:"Моя работа — не установить инструменты. Моя работа — сделать так, чтобы через полгода команда не могла без них работать.",
+    about_a:"Основатель и консультант — ROSEM TECH",
+    field_eyebrow:"На местах", field_t:"Мы работаем у вас, а не по видеосвязи.",
+    field_p:"Каждый проект начинается с визита. Увидеть рабочее место, цех, отдел сервиса — именно там находятся самые быстрые улучшения и самое обоснованное сопротивление.",
+    field_p2:"Мы остаёмся, пока инструмент не войдёт в привычку, а не пока не выставлен счёт.",
+    contact_t:"Поговорим о вашей компании.",
+    contact_p:"Первая встреча на тридцать минут, без обязательств: понять, можем ли мы быть полезны, — и честно сказать, если нет.",
+    contact_btn:"Написать в ROSEM TECH",
+    footer_role:"Консалтинг по цифровой трансформации и ИИ",
+    footer_legal:"Обзор · Конфиденциальность · Правовая информация",
+    theme_label:"Тема", lang_label:"Язык"
+  }
+};
+const LANGS = {fr:"Français", en:"English", ru:"Русский"};
+const THEMES = [["abyss","#5fd0ff"],["lagoon","#63e6b8"],["drift","#8fb0ff"]];
+const K_THEME="rosem-theme", K_LANG="rosem-lang";
+
+let lang = localStorage.getItem(K_LANG) || "fr";
+if(!LANGS[lang]) lang = "fr";
+let theme = localStorage.getItem(K_THEME) || "abyss";
+
+function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || ""; }
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = t(el.dataset.i18n);
+    if (v) el.textContent = v;
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const v = t(el.dataset.i18nHtml);
+    if (v) el.innerHTML = v;
+  });
+  const nav = document.getElementById("nav-links");
+  nav.innerHTML = ["#services","#methode","#apropos","#contact"]
+    .map((h,i) => `<li><a href="${h}">${t("nav")[i]}</a></li>`).join("");
+  document.title = lang === "fr"
+    ? "ROSEM TECH — Transition numérique et IA pour les PME"
+    : (lang === "en" ? "ROSEM TECH — Digital transition and AI for SMEs"
+                     : "ROSEM TECH — Цифровая трансформация и ИИ для МСП");
+}
+
+function applyTheme(id){
+  theme = id;
+  document.documentElement.setAttribute("data-theme", id);
+  localStorage.setItem(K_THEME, id);
+  document.querySelectorAll("#theme-bar button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.set === id)));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("theme-bar").innerHTML = THEMES.map(([id,c]) =>
+    `<button type="button" data-set="${id}" title="${id}"><span class="dot" style="background:${c};color:${c}"></span><span class="label">${id[0].toUpperCase()+id.slice(1)}</span></button>`
+  ).join("");
+  document.querySelectorAll("#theme-bar button").forEach(b =>
+    b.addEventListener("click", () => applyTheme(b.dataset.set)));
+
+  const sel = document.getElementById("lang-select");
+  sel.innerHTML = Object.entries(LANGS).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
+  sel.value = lang;
+  sel.addEventListener("change", () => { lang = sel.value; localStorage.setItem(K_LANG, lang); applyLang(); });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  applyTheme(theme);
+  applyLang();
+});
+</script>
+</body>
+</html>
